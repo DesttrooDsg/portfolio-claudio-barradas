@@ -1,0 +1,122 @@
+/* Retrato editorial da seção Sobre. A fotografia original é mantida sem cortes no arquivo. */
+#sobre.about-section {
+  padding:0;
+  border:0;
+  background:#151311;
+  color:var(--color-paper);
+}
+.about-scene {
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(680px,58vw,850px);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#100f0e;
+}
+.about-scene::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,9,8,.84) 0%,rgba(10,9,8,.62) 24%,transparent 40%,transparent 64%,rgba(10,9,8,.47) 80%,rgba(10,9,8,.76) 100%);
+}
+.about-photo {
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+}
+.about-layout {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,370px) minmax(0,280px);
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  padding-block:100px 85px;
+}
+#sobre .about-left {max-width:370px}
+#sobre .section-kicker {color:#ff8a4b}
+#sobre .about-left h2 {
+  margin:20px 0 30px;
+  font-size:clamp(54px,5.6vw,88px);
+  font-weight:300;
+  line-height:.95;
+  letter-spacing:-.065em;
+}
+#sobre .about-left h2 em {font-style:normal;color:#ff8a4b}
+#sobre .about-copy {padding:0}
+#sobre .about-copy p {
+  margin:0 0 18px;
+  max-width:360px;
+  color:#f0ebe5;
+  font-size:clamp(13px,1.13vw,15px);
+  line-height:1.75;
+}
+#sobre .about-cv {
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  margin-top:8px;
+  padding-bottom:9px;
+  color:var(--color-paper);
+  border-color:#f6f3ed99;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+#sobre .about-cv:hover {color:#ff8a4b;border-color:#ff8a4b}
+#sobre .about-cards {display:grid;grid-template-columns:1fr;gap:0}
+#sobre .about-cards article {
+  padding:19px 0 19px 20px;
+  background:rgba(15,13,12,.53);
+  border:0;
+  border-left:1px solid #f6f3ed85;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:blur(5px);
+}
+#sobre .about-cards article + article {margin-top:16px}
+#sobre .about-cards h3 {
+  margin:0 0 8px;
+  color:#ff8a4b;
+  font-size:clamp(17px,1.65vw,22px);
+  font-weight:400;
+  letter-spacing:0;
+}
+#sobre .about-cards .card-line {display:none}
+#sobre .about-cards p {margin:0;color:#e8e0d7;font-size:12px;line-height:1.65}
+#sobre .about-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 auto;
+  padding:23px 0 28px;
+  border:0;
+  border-top:1px solid #f6f3ed30;
+}
+#sobre .about-chips .chip {color:#d1c9bf;border-color:#f6f3ed50;background:transparent}
+@media(max-width:1100px) {
+  .about-scene {display:block;min-height:0;overflow:visible}
+  .about-scene::after {display:none}
+  .about-photo {position:relative;z-index:auto;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain}
+  .about-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;padding-block:48px 50px}
+  #sobre .about-left {max-width:none}
+  #sobre .about-copy p {max-width:520px}
+  #sobre .about-cards {align-self:end}
+  #sobre .about-cards article {background:transparent;backdrop-filter:none}
+}
+@media(max-width:700px) {
+  .about-layout {grid-template-columns:1fr;gap:32px;padding-block:38px 38px}
+  #sobre .about-left h2 {font-size:clamp(48px,11vw,72px);margin:17px 0 24px}
+  #sobre .about-copy p {font-size:14px;line-height:1.75}
+  #sobre .about-cards {gap:0}
+  #sobre .about-cards article {padding:14px 0 14px 17px}
+  #sobre .about-cards article + article {margin-top:4px}
+  #sobre .about-chips {padding:18px 0 24px}
+}
